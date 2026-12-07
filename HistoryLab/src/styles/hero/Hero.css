@@ -1,0 +1,92 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 540px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 144px;
+  padding-bottom: var(--space-32);
+  background-color: var(--color-shade);
+}
+
+/* Layer 2: Warm gradient cone fanning down from top-center lamp */
+.hero__light-cone {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 46% 42% at 50% 10%,
+      color-mix(in srgb, var(--color-light-core) 45%, transparent) 0%,
+      color-mix(in srgb, var(--color-light-warm) 22%, transparent) 42%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 68% 72% at 50% 24%,
+      color-mix(in srgb, var(--color-light-warm) 20%, transparent) 0%,
+      transparent 75%
+    );
+}
+
+.hero__light-cone--animated {
+  transition: opacity 280ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__light-cone--flicker {
+    animation: lamp-dim-flicker 260ms ease-out;
+  }
+}
+
+/*
+ * Layer 3a: Lit-state vignette & central reading scrim.
+ * Keeps the upper lamp halo warm and translucent while strengthening --color-shade
+ * behind the centered text block so hero copy clears >= 7:1 contrast against the lit scene.
+ */
+.hero__overlay-lit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 52% 36% at 50% 56%,
+      color-mix(in srgb, var(--color-shade) 78%, transparent) 0%,
+      color-mix(in srgb, var(--color-shade) 54%, transparent) 62%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 78% 78% at 50% 26%,
+      color-mix(in srgb, var(--color-shade) 32%, transparent) 0%,
+      color-mix(in srgb, var(--color-shade) 72%, transparent) 55%,
+      color-mix(in srgb, var(--color-shade) 92%, transparent) 100%
+    );
+}
+
+/* Layer 3b: Dark-state shroud (~0.94 when dark, fades to 0 when lit) */
+.hero__overlay-dark {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 12%,
+    color-mix(in srgb, var(--color-shade) 76%, transparent) 0%,
+    var(--color-shade) 38%,
+    var(--color-shade) 100%
+  );
+}
+
+.hero__overlay-dark--animated {
+  transition: opacity 280ms ease-out;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: 128px;
+  }
+}

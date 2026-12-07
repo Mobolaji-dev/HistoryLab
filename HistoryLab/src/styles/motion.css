@@ -1,0 +1,73 @@
+/* Shared lamp & reveal animations — only opacity and transform are animated. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lamp-idle-sway {
+    0%,
+    100% {
+      transform: rotate(-1.4deg);
+    }
+    50% {
+      transform: rotate(1.4deg);
+    }
+  }
+
+  /* Single damped pendulum swing when the light snaps on (~700ms) */
+  @keyframes lamp-pendulum-swing {
+    0% {
+      transform: rotate(0deg);
+    }
+    22% {
+      transform: rotate(4.2deg);
+    }
+    50% {
+      transform: rotate(-2.4deg);
+    }
+    76% {
+      transform: rotate(1deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+
+  /* Cord wiggle on first scroll/touch attempt while dark */
+  @keyframes lamp-cord-wiggle {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-4deg);
+    }
+    55% {
+      transform: rotate(3.5deg);
+    }
+    80% {
+      transform: rotate(-1.5deg);
+    }
+  }
+
+  /* Brief dim flicker when a sub-threshold drag is released */
+  @keyframes lamp-dim-flicker {
+    0% {
+      opacity: 0.28;
+    }
+    35% {
+      opacity: 0.06;
+    }
+    65% {
+      opacity: 0.18;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-pull-cord--swaying,
+  .lamp-pull-cord--pendulum,
+  .lamp-pull-cord--wiggling {
+    animation: none !important;
+  }
+}

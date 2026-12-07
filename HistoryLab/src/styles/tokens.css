@@ -1,0 +1,69 @@
+:root {
+  /* Surfaces */
+  --color-bg: #F3E9D8;           /* parchment, main page background */
+  --color-surface: #EADCC3;      /* cards, panels on parchment */
+  --color-border: #C9B79A;       /* hairlines and dividers (decorative only) */
+
+  /* Text */
+  --color-ink: #2B1D14;          /* primary text, headings */
+  --color-ink-muted: #6B5441;    /* secondary text, captions */
+  --color-accent: #7A4A2E;       /* links and accent text, "leather" */
+
+  /* Action */
+  --color-gold: #B8893B;         /* button fill, ornaments, highlights */
+  --color-gold-hover: #A87A30;   /* button hover fill */
+
+  /* Dark sections (inverse) */
+  --color-dark-bg: #2B1D14;
+  --color-dark-surface: #3A2A1E;
+  --color-dark-text: #F3E9D8;
+  --color-dark-muted: #CDBB9E;
+
+  /* Feedback */
+  --color-error: #8C2F1F;        /* oxblood */
+  --color-success: #4F5B2A;      /* moss */
+
+  /* Hero lamp and light (hero only) */
+  --color-light-warm: #F2C879;   /* lamp glow, light cone */
+  --color-light-core: #FBE6B8;   /* brightest center of the light */
+  --color-shade: #0F0A07;        /* darkness overlay base */
+  --color-brass: #A47A2C;        /* lamp body, cord ring */
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lora', Georgia, serif;
+
+  --text-h1: clamp(2.5rem, 6vw, 4.5rem);
+  --text-h2: clamp(1.875rem, 4vw, 3rem);
+  --text-h3: 1.5rem;
+  --text-wordmark: clamp(1.75rem, 2.5vw, 2rem); /* >= 28px for Cormorant */
+  --text-hero-subhead: clamp(1.0625rem, 2vw, 1.25rem);
+  --text-body: 1.0625rem;   /* 17px */
+  --text-small: 0.875rem;   /* captions, footer */
+
+  --leading-heading: 1.1;
+  --leading-body: 1.7;
+
+  /* Spacing scale (4, 8, 12, 16, 24, 32, 48, 64, 96px) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* Radii */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Depth */
+  --shadow-stamp: 3px 3px 0 var(--color-ink);
+  --shadow-stamp-pressed: 1px 1px 0 var(--color-ink);
+
+  /* Layout */
+  --container-max: 1120px;
+  --hero-content-max: 40rem;
+}

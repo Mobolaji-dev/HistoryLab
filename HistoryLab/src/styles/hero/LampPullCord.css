@@ -1,0 +1,115 @@
+.lamp-pull-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: -58px;
+  width: 116px;
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lamp-pull-cord--swaying {
+    animation: lamp-idle-sway 5.2s ease-in-out infinite;
+  }
+
+  .lamp-pull-cord--wiggling {
+    animation: lamp-cord-wiggle 440ms ease-in-out;
+  }
+
+  .lamp-pull-cord--pendulum {
+    animation: lamp-pendulum-swing 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.lamp-pull-cord__fixture {
+  pointer-events: none;
+}
+
+.lamp-pull-cord__lamp-svg {
+  display: block;
+}
+
+.lamp-pull-cord__switch-assembly {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -4px;
+}
+
+.lamp-pull-cord__line {
+  display: block;
+  width: 2px;
+  height: 42px;
+  background-color: var(--color-brass);
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+.lamp-pull-cord__line--spring {
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Minimum 48x48 hit target for comfortable touch & mouse dragging */
+.lamp-pull-cord__handle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-top: -4px;
+  padding-top: 4px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.lamp-pull-cord__handle:active {
+  cursor: grabbing;
+}
+
+.lamp-pull-cord__handle:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.lamp-pull-cord__handle--spring {
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lamp-pull-cord__ring {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--color-brass);
+  border-radius: 50%;
+  background-color: var(--color-dark-bg);
+  box-shadow: 0 0 0 1px var(--color-shade);
+  transition: transform 150ms ease-out;
+}
+
+.lamp-pull-cord__handle:hover .lamp-pull-cord__ring,
+.lamp-pull-cord__handle:focus-visible .lamp-pull-cord__ring {
+  transform: scale(1.12);
+}
+
+.lamp-pull-cord__hint {
+  margin-top: var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  color: var(--color-dark-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 220ms ease-out;
+}
+
+.lamp-pull-cord__hint--hidden {
+  opacity: 0;
+}

@@ -1,0 +1,112 @@
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: var(--hero-content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-16);
+  text-align: center;
+}
+
+.hero-content__headline,
+.hero-content__subhead,
+.hero-content__actions {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.hero-content--lit .hero-content__headline,
+.hero-content--lit .hero-content__subhead,
+.hero-content--lit .hero-content__actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered entrance: headline -> subhead (+150ms) -> button (+300ms) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content--animated .hero-content__headline {
+    transition:
+      opacity 280ms ease-out 0ms,
+      transform 280ms ease-out 0ms;
+  }
+
+  .hero-content--animated .hero-content__subhead {
+    transition:
+      opacity 280ms ease-out 150ms,
+      transform 280ms ease-out 150ms;
+  }
+
+  .hero-content--animated .hero-content__actions {
+    transition:
+      opacity 280ms ease-out 300ms,
+      transform 280ms ease-out 300ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content__headline,
+  .hero-content__subhead,
+  .hero-content__actions {
+    transform: none;
+  }
+}
+
+.hero-content__headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-h1);
+  line-height: var(--leading-heading);
+  color: var(--color-dark-text);
+}
+
+.hero-content__subhead {
+  margin: var(--space-16) auto 0;
+  max-width: 65ch;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-hero-subhead);
+  line-height: var(--leading-body);
+  color: var(--color-dark-muted);
+}
+
+.hero-content__actions {
+  margin-top: var(--space-32);
+  display: flex;
+  justify-content: center;
+}
+
+.hero-content__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-12) var(--space-24);
+  background-color: var(--color-gold);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-stamp);
+  transition:
+    background-color 150ms ease-out,
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out;
+}
+
+.hero-content__cta:hover {
+  background-color: var(--color-gold-hover);
+}
+
+.hero-content__cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-stamp-pressed);
+}
+
+@media (min-width: 768px) {
+  .hero-content {
+    padding: 0 var(--space-24);
+  }
+}
