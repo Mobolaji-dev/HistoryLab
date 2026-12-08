@@ -23,6 +23,12 @@ const ProofSection = lazy(() =>
 const CtaSection = lazy(() =>
   import('../components/cta/CtaSection')
 );
+const FaqSection = lazy(() =>
+  import('../components/faq/FaqSection')
+);
+const Footer = lazy(() =>
+  import('../components/footer/Footer')
+);
 
 /**
  * Main HistoryLab landing page.
@@ -33,7 +39,7 @@ export default function LandingPage() {
   const lampState = useLampState();
 
   return (
-    <div className="landing-page">
+    <div id="top" className="landing-page">
       <Nav
         isDark={lampState.isDark}
         shouldAnimateEntrance={lampState.shouldAnimateEntrance}
@@ -68,9 +74,19 @@ export default function LandingPage() {
             <FeaturedSection />
             <ProofSection />
             <CtaSection />
+            <FaqSection />
           </Suspense>
         </div>
       </main>
+
+      <div
+        className="landing-page__footer-wrap"
+        inert={lampState.isDark ? true : undefined}
+      >
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
+      </div>
     </div>
   );
 }

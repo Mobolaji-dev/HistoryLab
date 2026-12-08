@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { getVisibleFaqItems } from '../utils/getVisibleFaqItems';
 import '../styles/components/Nav.css';
 
-const NAV_LINKS = [
+const BASE_NAV_LINKS = [
   { label: 'Collections', href: '#collections' },
   { label: 'How it works', href: '#how-it-works' },
   { label: 'FAQ', href: '#faq' },
@@ -16,6 +17,10 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const visibleMenuOpen = !isDark && isMenuOpen;
+  const hasVisibleFaq = getVisibleFaqItems().length > 0;
+  const navLinks = hasVisibleFaq
+    ? BASE_NAV_LINKS
+    : BASE_NAV_LINKS.filter((item) => item.href !== '#faq');
 
   // Close the mobile menu on Escape so keyboard users can dismiss it easily.
   useEffect(() => {
@@ -63,7 +68,7 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
 
         <nav className="site-nav__desktop" aria-label="Primary">
           <ul className="site-nav__list">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="site-nav__link">
                   {item.label}
@@ -115,7 +120,7 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
           aria-label="Mobile navigation"
         >
           <ul className="site-nav__mobile-list">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}

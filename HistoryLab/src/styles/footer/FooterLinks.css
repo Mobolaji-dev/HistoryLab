@@ -1,0 +1,23 @@
+.footer-links__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.footer-links__link {
+  display: inline-block;
+  padding: var(--space-4) 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--color-dark-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-dark-muted);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.footer-links__link:hover {
+  text-decoration-color: var(--color-dark-text);
+  text-decoration-thickness: 2px;
+}

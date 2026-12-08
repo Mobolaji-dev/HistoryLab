@@ -56,7 +56,6 @@ export default function Hero({
 
   return (
     <section
-      id="top"
       className="hero"
       aria-label="Welcome to HistoryLab"
       data-lamp-status={lampStatus}
