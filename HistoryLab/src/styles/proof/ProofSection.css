@@ -1,0 +1,22 @@
+.proof-section {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  padding: var(--space-64) var(--space-16);
+}
+
+.proof-section__container {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .proof-section {
+    padding: var(--space-64) var(--space-24);
+  }
+}
+
+@media (min-width: 1024px) {
+  .proof-section {
+    padding: var(--space-96) var(--space-24);
+  }
+}
