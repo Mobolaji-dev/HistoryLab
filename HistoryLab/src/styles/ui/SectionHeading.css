@@ -20,6 +20,10 @@
   letter-spacing: normal;
 }
 
+[data-theme='dark'] .section-heading__title {
+  color: var(--color-dark-text);
+}
+
 .section-heading__intro {
   margin-top: var(--space-12);
   max-width: 65ch;
@@ -29,4 +33,8 @@
   font-size: var(--text-body);
   line-height: var(--leading-body);
   color: var(--color-ink-muted);
+}
+
+[data-theme='dark'] .section-heading__intro {
+  color: var(--color-dark-muted);
 }

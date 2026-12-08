@@ -39,6 +39,12 @@ h3 {
   outline-offset: 3px;
 }
 
+/* Re-assert dark-ink focus rings on light sheets nested inside dark sections */
+[data-theme='light'] :focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

@@ -1,0 +1,114 @@
+/* Positioned above body::before grain (z-index 50) so dark text stays crisp with no grain */
+.featured-section {
+  position: relative;
+  z-index: 51;
+  overflow: hidden;
+  background-color: var(--color-dark-bg);
+  color: var(--color-dark-text);
+  padding: var(--space-64) 0;
+}
+
+/* Static warm light pool behind the parchment reader sheet */
+.featured-section__light-pool {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 62%,
+    color-mix(in srgb, var(--color-light-warm) 18%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+.featured-section__container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-16);
+}
+
+.featured-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'heading'
+    'copy'
+    'sheet'
+    'action';
+}
+
+.featured-section__heading {
+  grid-area: heading;
+}
+
+.featured-section__heading .section-heading {
+  margin-bottom: 0;
+}
+
+.featured-section__copy {
+  grid-area: copy;
+  margin-top: var(--space-16);
+  max-width: 65ch;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-dark-muted);
+}
+
+.featured-section__sheet {
+  grid-area: sheet;
+  margin-top: var(--space-32);
+  display: flex;
+  justify-content: center;
+}
+
+.featured-section__action {
+  grid-area: action;
+  margin-top: var(--space-32);
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (min-width: 768px) {
+  .featured-section__light-pool {
+    background: radial-gradient(
+      ellipse 52% 68% at 72% 50%,
+      color-mix(in srgb, var(--color-light-warm) 18%, transparent) 0%,
+      transparent 68%
+    );
+  }
+
+  .featured-section__container {
+    padding: 0 var(--space-24);
+  }
+
+  .featured-section__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas:
+      '.       sheet'
+      'heading sheet'
+      'copy    sheet'
+      'action  sheet'
+      '.       sheet';
+    column-gap: var(--space-48);
+    align-items: start;
+  }
+
+  .featured-section__sheet {
+    margin-top: 0;
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .featured-section {
+    padding: var(--space-96) 0;
+  }
+
+  .featured-section__grid {
+    column-gap: var(--space-64);
+  }
+}

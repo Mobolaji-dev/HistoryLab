@@ -1,0 +1,30 @@
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-12) var(--space-24);
+  background-color: var(--color-gold);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-stamp);
+  transition:
+    background-color 150ms ease-out,
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out;
+}
+
+.primary-button:hover {
+  background-color: var(--color-gold-hover);
+}
+
+.primary-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-stamp-pressed);
+}
