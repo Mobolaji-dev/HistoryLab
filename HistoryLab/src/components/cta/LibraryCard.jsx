@@ -1,7 +1,6 @@
 import { CTA_COPY } from '../../data/ctaCopy';
 import { useInView } from '../../hooks/useInView';
 import { useWaitlistForm } from '../../hooks/useWaitlistForm';
-import { WAITLIST_CONNECTED } from '../../services/waitlist';
 import SuccessStamp from './SuccessStamp';
 import WaitlistForm from './WaitlistForm';
 import '../../styles/cta/LibraryCard.css';
@@ -24,12 +23,6 @@ export default function LibraryCard() {
 
   return (
     <div ref={elementRef} className={cardClasses.join(' ')} data-theme="light">
-      {!WAITLIST_CONNECTED && import.meta.env.DEV && (
-        <p className="library-card__dev-banner" role="status">
-          {CTA_COPY.devDisconnectedBanner}
-        </p>
-      )}
-
       <div className="library-card__header">
         <span className="library-card__wordmark">{CTA_COPY.cardWordmark}</span>
         <span className="library-card__label">{CTA_COPY.cardLabel}</span>

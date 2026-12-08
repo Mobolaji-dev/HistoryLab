@@ -7,8 +7,6 @@ export const FEATURED_COPY = {
   ctaHref: '#early-access',
   sheetLabel: 'Example',
   sheetAriaLabel: 'Example source with context notes',
-  reviewBanner:
-    'Excerpt and notes drafted from public sources. Verify before launch.',
 };
 
 /**

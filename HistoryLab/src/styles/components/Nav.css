@@ -86,6 +86,50 @@
   background-color: var(--color-dark-surface);
 }
 
+/* Three CSS bars that morph into an X when open */
+.site-nav__toggle-bars {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 16px;
+}
+
+.site-nav__toggle-bar {
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 1px;
+  transform-origin: center center;
+}
+
+.site-nav__toggle-bar--top {
+  top: 2px;
+}
+
+.site-nav__toggle-bar--middle {
+  top: 7px;
+}
+
+.site-nav__toggle-bar--bottom {
+  top: 12px;
+}
+
+.site-nav__toggle--open .site-nav__toggle-bar--top {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.site-nav__toggle--open .site-nav__toggle-bar--middle {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.site-nav__toggle--open .site-nav__toggle-bar--bottom {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Unrolling mobile sheet: stays in DOM, hidden via visibility when closed */
 .site-nav__mobile-drawer {
   position: relative;
   z-index: 40;
@@ -95,6 +139,20 @@
   border: 1px solid var(--color-dark-muted);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-stamp);
+  transform-origin: top center;
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-nav__mobile-drawer--open {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .site-nav__mobile-list {
@@ -116,10 +174,57 @@
   text-decoration-color: var(--color-dark-muted);
   text-underline-offset: 4px;
   border-radius: var(--radius-sm);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.site-nav__mobile-drawer--open .site-nav__mobile-link {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .site-nav__mobile-link:hover {
   background-color: var(--color-dark-surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav__toggle-bar {
+    transition:
+      transform 200ms ease-out,
+      opacity 200ms ease-out;
+  }
+
+  /* Close: ~180ms reverse clip/opacity/translate, delayed visibility hidden */
+  .site-nav__mobile-drawer {
+    transition:
+      clip-path 180ms ease-in,
+      transform 180ms ease-in,
+      opacity 180ms ease-in,
+      visibility 0s linear 180ms;
+  }
+
+  /* Open: 280ms unroll from header */
+  .site-nav__mobile-drawer--open {
+    transition:
+      clip-path 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 200ms ease-out,
+      visibility 0s linear 0s;
+  }
+
+  /* Close links: no stagger, fade out together with panel */
+  .site-nav__mobile-link {
+    transition:
+      opacity 150ms ease-in 0ms,
+      transform 180ms ease-in 0ms;
+  }
+
+  /* Open links: 50ms stagger starting 100ms after panel starts unrolling */
+  .site-nav__mobile-drawer--open .site-nav__mobile-link {
+    transition:
+      opacity 220ms ease-out calc(100ms + var(--link-index, 0) * 50ms),
+      transform 220ms ease-out calc(100ms + var(--link-index, 0) * 50ms);
+  }
 }
 
 @media (min-width: 768px) {

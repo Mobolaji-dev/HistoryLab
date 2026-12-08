@@ -1,7 +1,5 @@
 export const PROOF_COPY = {
   heading: "Why I'm building HistoryLab",
-  reviewBanner:
-    'Founder note drafted with AI help. Confirm every claim is true before launch.',
 };
 
 /**

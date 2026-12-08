@@ -36,23 +36,8 @@
   outline-offset: -3px;
 }
 
-.faq-item__question-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-8);
-}
-
 .faq-item__question {
   color: var(--color-ink);
-}
-
-.faq-item__dev-tag {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: var(--text-small);
-  line-height: 1.2;
-  color: var(--color-error);
 }
 
 /* 28px square with CSS plus bars that rotate 45deg to an X when open */

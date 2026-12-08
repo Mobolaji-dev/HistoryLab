@@ -48,10 +48,7 @@ export default function ProofSection() {
           align="center"
         />
 
-        <SealedLetter
-          note={founderNote}
-          reviewBanner={PROOF_COPY.reviewBanner}
-        />
+        <SealedLetter note={founderNote} />
       </div>
     </section>
   );

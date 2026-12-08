@@ -15,18 +15,13 @@ let hasLoggedDevWarning = false;
  * Founder note rendered as a sealed parchment letter that opens once upon
  * scrolling well into view, with plain-text fallbacks when JS or motion is disabled.
  */
-export default function SealedLetter({ note, reviewBanner }) {
+export default function SealedLetter({ note }) {
   const { elementRef, isPendingReveal, isRevealed, shouldAnimate } = useInView({
     threshold: 0,
     rootMargin: TRIGGER_ROOT_MARGIN,
     openIfAlreadyAbove: true,
   });
   const [isAnimating, setIsAnimating] = useState(false);
-
-  const showDevPlaceholderBanner =
-    import.meta.env.DEV && note.isPlaceholder;
-  const showDevReviewBanner =
-    import.meta.env.DEV && !note.isPlaceholder && !note.reviewedByOwner;
 
   // Warn once in dev if placeholder or unverified draft copy is active.
   useEffect(() => {
@@ -41,9 +36,11 @@ export default function SealedLetter({ note, reviewBanner }) {
       );
     } else if (!note.reviewedByOwner) {
       hasLoggedDevWarning = true;
-      console.warn(`[HistoryLab] ${reviewBanner}`);
+      console.warn(
+        '[HistoryLab] Founder note drafted with AI help. Confirm every claim is true before launch.'
+      );
     }
-  }, [note.isPlaceholder, note.reviewedByOwner, reviewBanner]);
+  }, [note.isPlaceholder, note.reviewedByOwner]);
 
   // Apply will-change only while the 1.8s opening animation is actively running.
   useEffect(() => {
@@ -78,44 +75,30 @@ export default function SealedLetter({ note, reviewBanner }) {
   }
 
   return (
-    <>
-      <article ref={elementRef} className={letterClasses.join(' ')}>
-        {shouldAnimate && (
-          <>
-            <div className="sealed-letter__flap-crease" aria-hidden="true" />
-            <div className="sealed-letter__flap" aria-hidden="true" />
-            <div className="sealed-letter__seal" aria-hidden="true">
-              <WaxSeal />
-            </div>
-          </>
-        )}
-
-        <div className="sealed-letter__body">
-          {note.paragraphs.map((paragraph, index) => (
-            <p
-              key={index}
-              className="sealed-letter__paragraph"
-              style={{ '--paragraph-index': index }}
-            >
-              {paragraph}
-            </p>
-          ))}
-        </div>
-
-        <FounderSignoff name={note.name} role={note.role} />
-      </article>
-
-      {showDevPlaceholderBanner && (
-        <p className="sealed-letter__dev-banner" role="status">
-          Placeholder founder note active (dev only) — replace before shipping.
-        </p>
+    <article ref={elementRef} className={letterClasses.join(' ')}>
+      {shouldAnimate && (
+        <>
+          <div className="sealed-letter__flap-crease" aria-hidden="true" />
+          <div className="sealed-letter__flap" aria-hidden="true" />
+          <div className="sealed-letter__seal" aria-hidden="true">
+            <WaxSeal />
+          </div>
+        </>
       )}
 
-      {showDevReviewBanner && (
-        <p className="sealed-letter__dev-banner" role="status">
-          {reviewBanner}
-        </p>
-      )}
-    </>
+      <div className="sealed-letter__body">
+        {note.paragraphs.map((paragraph, index) => (
+          <p
+            key={index}
+            className="sealed-letter__paragraph"
+            style={{ '--paragraph-index': index }}
+          >
+            {paragraph}
+          </p>
+        ))}
+      </div>
+
+      <FounderSignoff name={note.name} role={note.role} />
+    </article>
   );
 }

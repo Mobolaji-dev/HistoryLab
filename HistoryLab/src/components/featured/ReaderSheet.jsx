@@ -15,7 +15,6 @@ export default function ReaderSheet({
   source,
   sheetLabel,
   sheetAriaLabel,
-  reviewBanner,
   activePhraseId,
   hasUserInteracted,
   onSelectPhrase,
@@ -23,11 +22,6 @@ export default function ReaderSheet({
   const { elementRef, isPendingReveal, isRevealed, shouldAnimate } =
     useInView(0.3);
   const [hasEntrySweepFired, setHasEntrySweepFired] = useState(false);
-
-  const showDevPlaceholderBanner =
-    import.meta.env.DEV && source.isPlaceholder;
-  const showDevReviewBanner =
-    import.meta.env.DEV && !source.isPlaceholder && !source.reviewedByOwner;
 
   // Warn once in dev if placeholder or unverified draft source data is active.
   useEffect(() => {
@@ -42,9 +36,11 @@ export default function ReaderSheet({
       );
     } else if (!source.reviewedByOwner) {
       hasLoggedDevWarning = true;
-      console.warn(`[HistoryLab] ${reviewBanner}`);
+      console.warn(
+        '[HistoryLab] Excerpt and notes drafted from public sources. Verify before launch.'
+      );
     }
-  }, [reviewBanner, source.isPlaceholder, source.reviewedByOwner]);
+  }, [source.isPlaceholder, source.reviewedByOwner]);
 
   // Play the initial phrase highlight sweep ~400ms after the sheet enters view, once only.
   useEffect(() => {
@@ -79,18 +75,6 @@ export default function ReaderSheet({
       aria-label={sheetAriaLabel}
       data-theme="light"
     >
-      {showDevPlaceholderBanner && (
-        <p className="reader-sheet__dev-banner" role="status">
-          Placeholder excerpt active (dev only) — replace before shipping.
-        </p>
-      )}
-
-      {showDevReviewBanner && (
-        <p className="reader-sheet__dev-banner" role="status">
-          {reviewBanner}
-        </p>
-      )}
-
       <p className="reader-sheet__label">{sheetLabel}</p>
 
       <ReaderExcerpt

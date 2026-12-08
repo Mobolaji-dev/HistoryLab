@@ -50,19 +50,6 @@
   pointer-events: none;
 }
 
-.sealed-letter__dev-banner {
-  margin-top: var(--space-16);
-  padding: var(--space-8) var(--space-12);
-  background-color: var(--color-bg);
-  color: var(--color-error);
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: var(--text-small);
-  line-height: 1.4;
-  border: 1px solid var(--color-error);
-  border-radius: var(--radius-sm);
-}
-
 .sealed-letter__body {
   position: relative;
   z-index: 1;

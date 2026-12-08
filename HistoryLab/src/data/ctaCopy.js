@@ -9,7 +9,6 @@ export const CTA_COPY = {
   submitIdle: 'Get early access',
   submitBusy: 'Joining...',
   purposeLine: "We'll only use your email to tell you when HistoryLab opens.",
-  devDisconnectedBanner: 'Dev: signups are NOT being stored.',
   validationEmpty: 'Please enter your email address.',
   validationInvalid:
     "That doesn't look like an email address. Check it and try again.",

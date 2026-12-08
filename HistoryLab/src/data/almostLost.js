@@ -8,8 +8,6 @@ export const VAULT_COPY = {
   survivedLabel: 'How it survived',
   sourcePrefix: 'Source: ',
   closingLine: 'Some things are still in the dark.',
-  reviewBanner:
-    'Content drafted from public sources. Verify each item before launch.',
 };
 
 /**

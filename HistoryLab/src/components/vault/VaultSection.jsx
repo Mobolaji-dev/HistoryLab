@@ -29,8 +29,6 @@ export default function VaultSection() {
   const hasTrackedFirstRef = useRef(false);
 
   const shouldHideInProd = almostLost.isPlaceholder && !import.meta.env.DEV;
-  const showDevReviewBanner =
-    import.meta.env.DEV && !almostLost.reviewedByOwner;
 
   // Progressive enhancement: apply the dimmed state only after mount.
   useEffect(() => {
@@ -40,7 +38,7 @@ export default function VaultSection() {
     return () => window.cancelAnimationFrame(frameId);
   }, []);
 
-  // Placeholder, owner-review, and item-count checks.
+  // Placeholder, owner-review, and item-count console checks.
   useEffect(() => {
     if (shouldHideInProd) {
       if (!hasLoggedProdPlaceholderError) {
@@ -53,7 +51,9 @@ export default function VaultSection() {
     }
 
     if (import.meta.env.DEV && !almostLost.reviewedByOwner) {
-      console.warn(`[HistoryLab] ${VAULT_COPY.reviewBanner}`);
+      console.warn(
+        '[HistoryLab] Content drafted from public sources. Verify each item before launch.'
+      );
     }
 
     if (
@@ -94,12 +94,6 @@ export default function VaultSection() {
       data-theme="dark"
     >
       <div className="vault-section__container">
-        {showDevReviewBanner && (
-          <p className="vault-section__dev-banner" role="status">
-            {VAULT_COPY.reviewBanner}
-          </p>
-        )}
-
         <SectionHeading
           id="vault-heading"
           title={VAULT_COPY.heading}

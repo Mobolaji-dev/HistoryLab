@@ -79,7 +79,6 @@ export default function FeaturedSection() {
               source={featuredSource}
               sheetLabel={FEATURED_COPY.sheetLabel}
               sheetAriaLabel={FEATURED_COPY.sheetAriaLabel}
-              reviewBanner={FEATURED_COPY.reviewBanner}
               activePhraseId={activePhraseId}
               hasUserInteracted={hasUserInteracted}
               onSelectPhrase={handleSelectPhrase}

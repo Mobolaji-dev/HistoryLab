@@ -14,19 +14,6 @@
     inset 0 0 0 5px var(--color-border);
 }
 
-.library-card__dev-banner {
-  margin-bottom: var(--space-16);
-  padding: var(--space-8) var(--space-12);
-  background-color: var(--color-surface);
-  color: var(--color-error);
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: var(--text-small);
-  line-height: 1.4;
-  border: 1px solid var(--color-error);
-  border-radius: var(--radius-sm);
-}
-
 .library-card__header {
   display: flex;
   flex-wrap: wrap;
