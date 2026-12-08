@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { FAQ_COPY } from '../../data/faq';
+import { FAQ_COPY, faqItems } from '../../data/faq';
 import { siteInfo } from '../../data/siteInfo';
-import { getVisibleFaqItems } from '../../utils/getVisibleFaqItems';
 import { trackEvent } from '../../utils/track';
 import SectionHeading from '../ui/SectionHeading';
 import FaqItem from './FaqItem';
@@ -9,14 +8,12 @@ import '../../styles/faq/FaqSection.css';
 
 /**
  * Ledger-style FAQ accordion section.
- * Hidden automatically in production builds when fewer than 3 items are confirmed.
  */
 export default function FaqSection() {
-  const visibleItems = getVisibleFaqItems();
   const sectionRef = useRef(null);
   const [isEnhanced, setIsEnhanced] = useState(false);
   const [openIds, setOpenIds] = useState(
-    () => new Set(visibleItems[0] ? [visibleItems[0].id] : [])
+    () => new Set(faqItems[0] ? [faqItems[0].id] : [])
   );
 
   useEffect(() => {
@@ -27,14 +24,10 @@ export default function FaqSection() {
   }, []);
 
   useEffect(() => {
-    if (
-      visibleItems.length > 0 &&
-      window.location.hash === '#faq' &&
-      sectionRef.current
-    ) {
+    if (window.location.hash === '#faq' && sectionRef.current) {
       sectionRef.current.scrollIntoView();
     }
-  }, [visibleItems.length]);
+  }, []);
 
   const handleToggleItem = useCallback((itemId) => {
     setOpenIds((prev) => {
@@ -48,10 +41,6 @@ export default function FaqSection() {
       return next;
     });
   }, []);
-
-  if (visibleItems.length === 0) {
-    return null;
-  }
 
   return (
     <section
@@ -79,7 +68,7 @@ export default function FaqSection() {
         </div>
 
         <ul className="faq-section__list">
-          {visibleItems.map((item) => (
+          {faqItems.map((item) => (
             <FaqItem
               key={item.id}
               item={item}

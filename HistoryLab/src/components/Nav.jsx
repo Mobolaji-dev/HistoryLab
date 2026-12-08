@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { getVisibleFaqItems } from '../utils/getVisibleFaqItems';
 import '../styles/components/Nav.css';
 
-const BASE_NAV_LINKS = [
+const NAV_LINKS = [
   { label: 'Collections', href: '#collections' },
   { label: 'How it works', href: '#how-it-works' },
   { label: 'FAQ', href: '#faq' },
@@ -19,10 +18,6 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
   const drawerRef = useRef(null);
 
   const visibleMenuOpen = !isDark && isMenuOpen;
-  const hasVisibleFaq = getVisibleFaqItems().length > 0;
-  const navLinks = hasVisibleFaq
-    ? BASE_NAV_LINKS
-    : BASE_NAV_LINKS.filter((item) => item.href !== '#faq');
 
   // Escape closes the mobile menu and returns focus to the toggle button.
   useEffect(() => {
@@ -135,7 +130,7 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
 
         <nav className="site-nav__desktop" aria-label="Primary">
           <ul className="site-nav__list">
-            {navLinks.map((item) => (
+            {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="site-nav__link">
                   {item.label}
@@ -175,7 +170,7 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
         aria-hidden={!visibleMenuOpen ? true : undefined}
       >
         <ul className="site-nav__mobile-list">
-          {navLinks.map((item, index) => (
+          {NAV_LINKS.map((item, index) => (
             <li key={item.href}>
               <a
                 href={item.href}

@@ -15,7 +15,7 @@ The landing page renders a top navigation bar and nine sections in order:
 5. **Featured experience (`FeaturedSection`)**: An interactive parchment source sheet on a dark background featuring an excerpt with inline tappable phrases, a multi-line gold highlighter sweep, height-locked stacked context notes, and a primary CTA.
 6. **Proof (`ProofSection`)**: A pre-launch founder note styled as a sealed letter whose wax seal cracks, flap lifts, paragraphs fade up, and sign-off name and flourish animate once when scrolled past the viewport trigger.
 7. **Final CTA (`CtaSection`)**: A waitlist signup styled as a library borrower card (`#early-access`) with inline email validation, an off-screen honeypot, double-submit protection, a stamped confirmation state, and an honest unavailable message when no backend is configured.
-8. **FAQ (`FaqSection`)**: A seven-question ledger-style accordion (`#faq`) with rotating plus/cross icons and CSS grid-row transitions, hidden in production builds until at least three items are confirmed.
+8. **FAQ (`FaqSection`)**: A seven-question ledger-style accordion (`#faq`) with rotating plus/cross icons and CSS grid-row transitions.
 9. **Footer (`Footer`)**: A dark footer with the `HistoryLab` wordmark, tagline, section links, optional contact/social column, double-rule diamond ornament, copyright year, optional legal links, and a `"Back to the top"` anchor.
 
 ## 3. Tech stack
@@ -66,7 +66,7 @@ All landing-page copy and structured data live in `src/data/` (except hero copy,
 | `src/data/almostLost.js` | Six pinned archive items and vault copy | `isPlaceholder`, `reviewedByOwner` | Renders `null` and logs `console.error` once if `isPlaceholder` is `true`. `reviewedByOwner` triggers a dev `console.warn` only and does not block production. |
 | `src/data/featuredSource.js` | Excerpt segments, tappable phrases, notes, and citation | `isPlaceholder`, `reviewedByOwner` | Renders `null` and logs `console.error` once if `isPlaceholder` is `true`. `reviewedByOwner` triggers a dev `console.warn` only. |
 | `src/data/founderNote.js` | Proof letter paragraphs, name, and role | `isPlaceholder`, `reviewedByOwner` | Renders `null` and logs `console.error` once if `isPlaceholder` is `true`. `reviewedByOwner` triggers a dev `console.warn` only. |
-| `src/data/faq.js` | Seven FAQ items | `confirmed`, `needs` (per item) | Filtered by `src/utils/getVisibleFaqItems.js`: shows only `confirmed: true` items; if fewer than 3 are confirmed, hides `FaqSection` and the `FAQ` links in `Nav` and `Footer`, and logs `console.error` once. |
+| `src/data/faq.js` | Seven FAQ items | None | Always renders all seven items. |
 | `src/data/collections.js` | Six collection preview cards and section copy | None | Always renders as configured. |
 | `src/data/howItWorks.js` | Three step titles, initials, numerals, and copy | None | Always renders as configured. |
 | `src/data/ctaCopy.js` | Final CTA headings, labels, validation, and confirmation copy | None | Always renders as configured. |
@@ -109,18 +109,18 @@ HistoryLab/
     ├── data/                         # Section copy, placeholder/drafted content, and siteInfo.js
     ├── hooks/                        # useLampState, usePullDrag, useInView, useLightMode, usePointerLight, useScrollLit, useWaitlistForm
     ├── services/waitlist.js          # Waitlist API adapter and dev/prod disconnected behavior
-    ├── utils/                        # seededRandom.js, getVisibleFaqItems.js, track.js
+    ├── utils/                        # seededRandom.js, track.js
     └── styles/                       # Global base CSS + per-component stylesheets mirroring src/components/
 ```
 
-Each below-the-fold section is lazy-loaded in `src/pages/LandingPage.jsx`, owns its content module in `src/data/`, encapsulates interaction/observer logic in `src/hooks/`, and pairs each `.jsx` component with one prefixed CSS file under `src/styles/`. Shared building blocks (`SectionHeading`, `PrimaryButton`, `useInView`, `trackEvent`, and `getVisibleFaqItems`) keep layout, focus rules, and gating consistent across sections.
+Each below-the-fold section is lazy-loaded in `src/pages/LandingPage.jsx`, owns its content module in `src/data/`, encapsulates interaction/observer logic in `src/hooks/`, and pairs each `.jsx` component with one prefixed CSS file under `src/styles/`. Shared building blocks (`SectionHeading`, `PrimaryButton`, `useInView`, and `trackEvent`) keep layout, focus rules, and analytics consistent across sections.
 
 ## 8. Conventions
 
 - One page or component per file (`src/components/`), with matching CSS files under `src/styles/` and BEM-style component prefixes.
 - All colors, typography, spacing, radii, and shadows come from `src/styles/tokens.css`.
-- Reuse shared primitives (`SectionHeading`, `PrimaryButton`, `useInView`, `trackEvent`, `getVisibleFaqItems`) instead of duplicating patterns.
+- Reuse shared primitives (`SectionHeading`, `PrimaryButton`, `useInView`, `trackEvent`) instead of duplicating patterns.
 - No external CSS, icon, or animation libraries are installed.
-- Content flags (`isPlaceholder`, `confirmed`) prevent unverified placeholder copy or unconfirmed FAQs from appearing in production builds.
+- Content flags (`isPlaceholder`) prevent unverified placeholder copy from appearing in production builds.
 - Analytics calls through `src/utils/track.js` emit event names and anonymous metadata only; email addresses are never logged or passed to `trackEvent`.
 
