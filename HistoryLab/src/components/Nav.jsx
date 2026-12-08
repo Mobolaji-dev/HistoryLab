@@ -121,7 +121,16 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
     >
       <div className="site-nav__inner">
         <a href="#top" className="site-nav__wordmark">
-          HistoryLab
+          <img
+            className="site-nav__icon"
+            src={`${import.meta.env.BASE_URL}historylab_app_icon.svg`}
+            alt=""
+            width={28}
+            height={28}
+            loading="eager"
+            decoding="async"
+          />
+          <span>HistoryLab</span>
         </a>
 
         <nav className="site-nav__desktop" aria-label="Primary">

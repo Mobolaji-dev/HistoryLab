@@ -40,7 +40,18 @@ export default function Footer() {
       <div className="site-footer__container">
         <div className={gridClasses.join(' ')}>
           <div className="site-footer__brand">
-            <p className="site-footer__wordmark">HistoryLab</p>
+            <div className="site-footer__brand-lockup">
+              <img
+                className="site-footer__icon"
+                src={`${import.meta.env.BASE_URL}historylab_app_icon.svg`}
+                alt=""
+                width={40}
+                height={40}
+                loading="lazy"
+                decoding="async"
+              />
+              <p className="site-footer__wordmark">HistoryLab</p>
+            </div>
             <p className="site-footer__tagline">
               Read history in its own words.
             </p>
