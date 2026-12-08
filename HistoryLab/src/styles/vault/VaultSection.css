@@ -10,24 +10,11 @@
 .vault-section__container {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--space-16);
-}
-
-.vault-section__dev-banner {
-  margin-bottom: var(--space-24);
-  padding: var(--space-8) var(--space-12);
-  background-color: var(--color-dark-bg);
-  color: var(--color-gold);
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: var(--text-small);
-  line-height: 1.4;
-  border: 1px solid var(--color-gold);
-  border-radius: var(--radius-sm);
+  padding: 0 20px;
 }
 
 .vault-section .section-heading {
-  margin-bottom: var(--space-24);
+  margin-bottom: var(--space-32);
 }
 
 .vault-section__controls {
@@ -60,7 +47,7 @@
 
 @media (min-width: 768px) {
   .vault-section__container {
-    padding: 0 var(--space-24);
+    padding: 0 var(--space-32);
   }
 
   .vault-section__controls {
@@ -74,5 +61,11 @@
 @media (min-width: 1024px) {
   .vault-section {
     padding: var(--space-96) 0;
+  }
+}
+
+@media (min-width: 1120px) {
+  .vault-section__container {
+    padding: 0 40px;
   }
 }

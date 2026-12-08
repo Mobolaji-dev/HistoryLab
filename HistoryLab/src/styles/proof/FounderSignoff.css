@@ -1,4 +1,6 @@
 .founder-signoff {
+  position: relative;
+  z-index: 1;
   margin-top: var(--space-32);
   display: flex;
   flex-direction: column;
@@ -40,10 +42,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .sealed-letter--closed .founder-signoff__name {
     clip-path: inset(0 100% 0 0);
+    opacity: 0;
   }
 
   .sealed-letter--closed .founder-signoff__flourish-path {
     stroke-dashoffset: 100;
+    opacity: 0;
   }
 
   .sealed-letter--closed .founder-signoff__role {
@@ -52,12 +56,18 @@
 
   .sealed-letter--open .founder-signoff__name {
     clip-path: inset(0 0 0 0);
-    transition: clip-path 700ms ease-out 1000ms;
+    opacity: 1;
+    transition:
+      clip-path 700ms ease-out 1000ms,
+      opacity 200ms ease-out 1000ms;
   }
 
   .sealed-letter--open .founder-signoff__flourish-path {
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset 500ms ease-out 1300ms;
+    opacity: 1;
+    transition:
+      stroke-dashoffset 500ms ease-out 1300ms,
+      opacity 150ms ease-out 1300ms;
   }
 
   .sealed-letter--open .founder-signoff__role {

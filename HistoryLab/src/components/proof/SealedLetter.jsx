@@ -4,25 +4,43 @@ import FounderSignoff from './FounderSignoff';
 import WaxSeal from './WaxSeal';
 import '../../styles/proof/SealedLetter.css';
 
+// Fraction of the viewport height the top of the letter must clear before opening.
+const OPEN_AFTER_VIEWPORT_FRACTION = 0.4;
+const TRIGGER_ROOT_MARGIN = `0px 0px -${Math.round(OPEN_AFTER_VIEWPORT_FRACTION * 100)}% 0px`;
 const LETTER_TIMELINE_MS = 1850;
+
+let hasLoggedDevWarning = false;
 
 /**
  * Founder note rendered as a sealed parchment letter that opens once upon
- * scrolling into view, with plain-text fallbacks when JS or motion is disabled.
+ * scrolling well into view, with plain-text fallbacks when JS or motion is disabled.
  */
 export default function SealedLetter({ note }) {
-  const { elementRef, isPendingReveal, isRevealed, shouldAnimate } =
-    useInView(0.4);
+  const { elementRef, isPendingReveal, isRevealed, shouldAnimate } = useInView({
+    threshold: 0,
+    rootMargin: TRIGGER_ROOT_MARGIN,
+    openIfAlreadyAbove: true,
+  });
   const [isAnimating, setIsAnimating] = useState(false);
 
-  // Warn whenever placeholder founder copy is active so it cannot ship unnoticed.
+  // Warn once in dev if placeholder or unverified draft copy is active.
   useEffect(() => {
+    if (!import.meta.env.DEV || hasLoggedDevWarning) {
+      return;
+    }
+
     if (note.isPlaceholder) {
+      hasLoggedDevWarning = true;
       console.warn(
         '[HistoryLab] ProofSection is using placeholder founder note data (isPlaceholder: true). Replace src/data/founderNote.js before shipping.'
       );
+    } else if (!note.reviewedByOwner) {
+      hasLoggedDevWarning = true;
+      console.warn(
+        '[HistoryLab] Founder note drafted with AI help. Confirm every claim is true before launch.'
+      );
     }
-  }, [note.isPlaceholder]);
+  }, [note.isPlaceholder, note.reviewedByOwner]);
 
   // Apply will-change only while the 1.8s opening animation is actively running.
   useEffect(() => {
@@ -66,12 +84,6 @@ export default function SealedLetter({ note }) {
             <WaxSeal />
           </div>
         </>
-      )}
-
-      {note.isPlaceholder && import.meta.env.DEV && (
-        <p className="sealed-letter__dev-banner" role="status">
-          Placeholder founder note active (dev only) — replace before shipping.
-        </p>
       )}
 
       <div className="sealed-letter__body">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getVisibleFaqItems } from '../utils/getVisibleFaqItems';
 import '../styles/components/Nav.css';
 
@@ -15,6 +15,8 @@ const BASE_NAV_LINKS = [
  */
 export default function Nav({ isDark, shouldAnimateEntrance }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const toggleButtonRef = useRef(null);
+  const drawerRef = useRef(null);
 
   const visibleMenuOpen = !isDark && isMenuOpen;
   const hasVisibleFaq = getVisibleFaqItems().length > 0;
@@ -22,7 +24,7 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
     ? BASE_NAV_LINKS
     : BASE_NAV_LINKS.filter((item) => item.href !== '#faq');
 
-  // Close the mobile menu on Escape so keyboard users can dismiss it easily.
+  // Escape closes the mobile menu and returns focus to the toggle button.
   useEffect(() => {
     if (!visibleMenuOpen) {
       return undefined;
@@ -31,11 +33,57 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsMenuOpen(false);
+        if (toggleButtonRef.current) {
+          toggleButtonRef.current.focus();
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [visibleMenuOpen]);
+
+  // Tapping or clicking outside the mobile drawer closes it.
+  useEffect(() => {
+    if (!visibleMenuOpen) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event) => {
+      const target = event.target;
+      if (
+        drawerRef.current?.contains(target) ||
+        toggleButtonRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setIsMenuOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [visibleMenuOpen]);
+
+  // Close the mobile drawer if the viewport widens to desktop while open.
+  useEffect(() => {
+    if (!visibleMenuOpen || typeof window === 'undefined' || !window.matchMedia) {
+      return undefined;
+    }
+
+    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    const handleChange = (event) => {
+      if (event.matches) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    if (desktopQuery.addEventListener) {
+      desktopQuery.addEventListener('change', handleChange);
+      return () => desktopQuery.removeEventListener('change', handleChange);
+    }
+
+    desktopQuery.addListener(handleChange);
+    return () => desktopQuery.removeListener(handleChange);
   }, [visibleMenuOpen]);
 
   const handleToggleMenu = () => {
@@ -52,6 +100,16 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
   }
   if (shouldAnimateEntrance) {
     navClassNames.push('site-nav--animated');
+  }
+
+  const toggleClasses = ['site-nav__toggle'];
+  if (visibleMenuOpen) {
+    toggleClasses.push('site-nav__toggle--open');
+  }
+
+  const drawerClasses = ['site-nav__mobile-drawer'];
+  if (visibleMenuOpen) {
+    drawerClasses.push('site-nav__mobile-drawer--open');
   }
 
   return (
@@ -79,61 +137,49 @@ export default function Nav({ isDark, shouldAnimateEntrance }) {
         </nav>
 
         <button
+          ref={toggleButtonRef}
           type="button"
-          className="site-nav__toggle"
+          className={toggleClasses.join(' ')}
           aria-expanded={visibleMenuOpen}
           aria-controls="mobile-nav-drawer"
-          aria-label={visibleMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-label={
+            visibleMenuOpen
+              ? 'Close navigation menu'
+              : 'Open navigation menu'
+          }
           onClick={handleToggleMenu}
         >
-          <svg
-            className="site-nav__toggle-icon"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            {visibleMenuOpen ? (
-              <>
-                <line x1="5" y1="5" x2="19" y2="19" />
-                <line x1="19" y1="5" x2="5" y2="19" />
-              </>
-            ) : (
-              <>
-                <line x1="4" y1="7" x2="20" y2="7" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="17" x2="20" y2="17" />
-              </>
-            )}
-          </svg>
+          <span className="site-nav__toggle-bars" aria-hidden="true">
+            <span className="site-nav__toggle-bar site-nav__toggle-bar--top" />
+            <span className="site-nav__toggle-bar site-nav__toggle-bar--middle" />
+            <span className="site-nav__toggle-bar site-nav__toggle-bar--bottom" />
+          </span>
         </button>
       </div>
 
-      {visibleMenuOpen && (
-        <nav
-          id="mobile-nav-drawer"
-          className="site-nav__mobile-drawer"
-          aria-label="Mobile navigation"
-        >
-          <ul className="site-nav__mobile-list">
-            {navLinks.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="site-nav__mobile-link"
-                  onClick={handleLinkClick}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <nav
+        ref={drawerRef}
+        id="mobile-nav-drawer"
+        className={drawerClasses.join(' ')}
+        aria-label="Mobile navigation"
+        inert={!visibleMenuOpen ? true : undefined}
+        aria-hidden={!visibleMenuOpen ? true : undefined}
+      >
+        <ul className="site-nav__mobile-list">
+          {navLinks.map((item, index) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="site-nav__mobile-link"
+                style={{ '--link-index': index }}
+                onClick={handleLinkClick}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

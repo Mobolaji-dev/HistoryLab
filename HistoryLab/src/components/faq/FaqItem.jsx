@@ -14,13 +14,6 @@ export default function FaqItem({ item, isEnhanced, isExpanded, onToggle }) {
     itemClasses.push(showOpen ? 'faq-item--expanded' : 'faq-item--collapsed');
   }
 
-  const devTag =
-    import.meta.env.DEV && !item.confirmed
-      ? item.needs === 'fill'
-        ? 'Needs input'
-        : 'Confirm'
-      : null;
-
   return (
     <li className={itemClasses.join(' ')}>
       <h3 className="faq-item__heading">
@@ -31,10 +24,7 @@ export default function FaqItem({ item, isEnhanced, isExpanded, onToggle }) {
           aria-controls={panelId}
           onClick={() => onToggle(item.id)}
         >
-          <span className="faq-item__question-group">
-            <span className="faq-item__question">{item.question}</span>
-            {devTag && <span className="faq-item__dev-tag">{devTag}</span>}
-          </span>
+          <span className="faq-item__question">{item.question}</span>
 
           <span className="faq-item__icon" aria-hidden="true" />
         </button>

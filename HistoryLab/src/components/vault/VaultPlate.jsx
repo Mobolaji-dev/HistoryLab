@@ -3,13 +3,17 @@ import { VAULT_COPY } from '../../data/almostLost';
 import { useScrollLit } from '../../hooks/useScrollLit';
 import '../../styles/vault/VaultPlate.css';
 
+// Deterministic slight tilt angles cycled by item index; halved below 768px.
+const TILT_DEGREES = [-1.5, 1, -0.5, 1.5, -1, 0.5];
+
 /**
- * Typographic archival plate representing a nearly lost historical item.
+ * Pinned parchment paper sheet representing a nearly lost historical item.
  * Always remains in the DOM for screen readers and search engines; in touch
- * mode each plate lights permanently on scroll into the middle band or on tap.
+ * mode each paper dims via an overlay and lights permanently on scroll or tap.
  */
 export default function VaultPlate({
   item,
+  index,
   mode,
   isEnhanced,
   isReducedMotion,
@@ -35,8 +39,15 @@ export default function VaultPlate({
 
   const plateClasses = ['vault-plate'];
   if (isTouchMode) {
-    plateClasses.push(isPlateLit ? 'vault-plate--touch-lit' : 'vault-plate--unlit');
+    plateClasses.push(
+      isPlateLit ? 'vault-plate--touch-lit' : 'vault-plate--unlit'
+    );
   }
+
+  const desktopTilt = TILT_DEGREES[index % TILT_DEGREES.length];
+  const mobileTilt = desktopTilt / 2;
+  const pinVariantClass =
+    index % 2 === 0 ? 'vault-plate__pin--oxblood' : 'vault-plate__pin--gold';
 
   return (
     <article
@@ -44,22 +55,35 @@ export default function VaultPlate({
       className={plateClasses.join(' ')}
       onClick={handlePlateClick}
     >
-      <div className="vault-plate__content">
-        <p className="vault-plate__era">{item.era}</p>
+      <div
+        className="vault-plate__paper"
+        style={{
+          '--paper-tilt-desktop': `${desktopTilt}deg`,
+          '--paper-tilt-mobile': `${mobileTilt}deg`,
+        }}
+      >
+        <span
+          className={`vault-plate__pin ${pinVariantClass}`}
+          aria-hidden="true"
+        />
 
-        <h3 className="vault-plate__title">{item.title}</h3>
+        <div className="vault-plate__content">
+          <p className="vault-plate__era">{item.era}</p>
 
-        {/* Optional archival plate image field will render here in a future version. */}
-        <p className="vault-plate__what">{item.whatItIs}</p>
+          <h3 className="vault-plate__title">{item.title}</h3>
 
-        <p className="vault-plate__label">{VAULT_COPY.survivedLabel}</p>
+          {/* Optional archival plate image field will render here in a future version. */}
+          <p className="vault-plate__what">{item.whatItIs}</p>
 
-        <p className="vault-plate__survived">{item.howItSurvived}</p>
+          <p className="vault-plate__label">{VAULT_COPY.survivedLabel}</p>
 
-        <p className="vault-plate__source">
-          {VAULT_COPY.sourcePrefix}
-          {item.source}
-        </p>
+          <p className="vault-plate__survived">{item.howItSurvived}</p>
+
+          <p className="vault-plate__source">
+            {VAULT_COPY.sourcePrefix}
+            {item.source}
+          </p>
+        </div>
       </div>
     </article>
   );

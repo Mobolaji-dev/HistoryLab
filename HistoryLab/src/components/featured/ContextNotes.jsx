@@ -5,9 +5,13 @@ import '../../styles/featured/ContextNotes.css';
  * remains constant and never shifts when the visitor switches phrases.
  */
 export default function ContextNotes({ notes, activePhraseId }) {
+  const noteEntries = Array.isArray(notes)
+    ? notes
+    : Object.entries(notes).map(([id, note]) => ({ id, ...note }));
+
   return (
     <div className="context-notes" aria-live="polite">
-      {notes.map((note) => {
+      {noteEntries.map((note) => {
         const isActive = note.id === activePhraseId;
         const itemClasses = ['context-notes__item'];
         if (isActive) {

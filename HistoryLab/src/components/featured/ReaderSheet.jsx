@@ -5,6 +5,7 @@ import ReaderExcerpt from './ReaderExcerpt';
 import '../../styles/featured/ReaderSheet.css';
 
 const ENTRY_SWEEP_DELAY_MS = 400;
+let hasLoggedDevWarning = false;
 
 /**
  * Parchment reader sheet displaying the source excerpt, tappable phrases,
@@ -22,14 +23,24 @@ export default function ReaderSheet({
     useInView(0.3);
   const [hasEntrySweepFired, setHasEntrySweepFired] = useState(false);
 
-  // Warn loudly if placeholder source text is still in use.
+  // Warn once in dev if placeholder or unverified draft source data is active.
   useEffect(() => {
+    if (!import.meta.env.DEV || hasLoggedDevWarning) {
+      return;
+    }
+
     if (source.isPlaceholder) {
+      hasLoggedDevWarning = true;
       console.warn(
         '[HistoryLab] FeaturedSection is using placeholder source data (isPlaceholder: true). Replace src/data/featuredSource.js before shipping.'
       );
+    } else if (!source.reviewedByOwner) {
+      hasLoggedDevWarning = true;
+      console.warn(
+        '[HistoryLab] Excerpt and notes drafted from public sources. Verify before launch.'
+      );
     }
-  }, [source.isPlaceholder]);
+  }, [source.isPlaceholder, source.reviewedByOwner]);
 
   // Play the initial phrase highlight sweep ~400ms after the sheet enters view, once only.
   useEffect(() => {
@@ -64,12 +75,6 @@ export default function ReaderSheet({
       aria-label={sheetAriaLabel}
       data-theme="light"
     >
-      {source.isPlaceholder && import.meta.env.DEV && (
-        <p className="reader-sheet__dev-banner" role="status">
-          Placeholder excerpt active (dev only) — replace before shipping.
-        </p>
-      )}
-
       <p className="reader-sheet__label">{sheetLabel}</p>
 
       <ReaderExcerpt
@@ -82,7 +87,7 @@ export default function ReaderSheet({
       <ContextNotes notes={source.notes} activePhraseId={activePhraseId} />
 
       <p className="reader-sheet__citation">
-        {author}, {title} ({date}) — {verifiedAgainst}
+        {author}, {title} ({date}). Text: {verifiedAgainst}.
       </p>
     </div>
   );

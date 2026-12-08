@@ -1,10 +1,53 @@
+@property --hole-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Plaster archive wall: static CSS blotches, mortar lines, and vignette */
 .vault-stage {
-  --x: 50%;
-  --y: 120px;
+  --gap: 28px;
   --r: clamp(160px, 18vw, 240px);
+  --hole-r: 0px;
   position: relative;
   overflow: hidden;
   contain: paint;
+  padding: clamp(28px, 5vw, 56px);
+  padding-top: calc(clamp(28px, 5vw, 56px) + 16px);
+  background-color: var(--color-dark-surface);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 62px,
+      rgb(var(--color-shade-rgb) / 0.18) 62px 64px
+    ),
+    radial-gradient(
+      ellipse 48% 36% at 18% 22%,
+      rgb(var(--color-light-warm-rgb) / 0.04) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 54% 42% at 78% 18%,
+      rgb(var(--color-shade-rgb) / 0.35) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 40% at 30% 78%,
+      rgb(var(--color-shade-rgb) / 0.35) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 46% 38% at 84% 74%,
+      rgb(var(--color-light-warm-rgb) / 0.04) 0%,
+      transparent 70%
+    );
+  border: 1px solid var(--color-dark-muted);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 80px rgb(var(--color-shade-rgb) / 0.6);
+}
+
+.vault-stage--pointer-active {
+  --hole-r: var(--r);
 }
 
 .vault-stage__list {
@@ -12,7 +55,7 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: stretch;
-  gap: var(--space-24);
+  gap: var(--gap);
 }
 
 .vault-stage__item {
@@ -20,26 +63,37 @@
   flex: 0 0 100%;
 }
 
-/* Single pointer flashlight overlay; only this element repaints as --x/--y update */
+/* Single overlay covering the wall: solid darkness until pointer enters */
 .vault-stage__overlay {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
   opacity: 1;
-  background:
-    radial-gradient(
-      circle var(--r) at var(--x) var(--y),
-      rgb(var(--color-light-warm-rgb) / 0.07) 0%,
-      rgb(var(--color-light-warm-rgb) / 0.11) 45%,
-      transparent 75%
-    ),
-    radial-gradient(
-      circle var(--r) at var(--x) var(--y),
-      transparent 0%,
-      transparent 40%,
-      rgb(var(--color-shade-rgb) / 0.94) 100%
-    );
+  background: radial-gradient(
+    circle var(--hole-r) at var(--x, 50%) var(--y, 50%),
+    transparent 0%,
+    transparent 40%,
+    rgb(var(--color-shade-rgb) / 0.94) 100%
+  );
+}
+
+/* Faint warm glow layer on top, visible only while the pointer is over the wall */
+.vault-stage__overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle var(--r) at var(--x, 50%) var(--y, 50%),
+    rgb(var(--color-light-warm-rgb) / 0.11) 0%,
+    transparent 75%
+  );
+}
+
+.vault-stage--pointer-active .vault-stage__overlay::before {
+  opacity: 1;
 }
 
 .vault-stage__overlay--lit {
@@ -48,22 +102,38 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .vault-stage__overlay {
-    transition: opacity 400ms ease-out;
+    transition:
+      --hole-r 250ms ease-in,
+      opacity 400ms ease-out;
+  }
+
+  .vault-stage--pointer-active .vault-stage__overlay {
+    transition:
+      --hole-r 200ms ease-out,
+      opacity 400ms ease-out;
+  }
+
+  .vault-stage__overlay::before {
+    transition: opacity 250ms ease-in;
+  }
+
+  .vault-stage--pointer-active .vault-stage__overlay::before {
+    transition: opacity 200ms ease-out;
   }
 }
 
 @media (min-width: 768px) {
-  .vault-stage__list {
-    gap: var(--space-32);
+  .vault-stage {
+    --gap: 40px;
   }
 
   .vault-stage__item {
-    flex: 0 0 calc((100% - 32px) / 2);
+    flex: 0 0 calc((100% - var(--gap)) / 2);
   }
 }
 
 @media (min-width: 1024px) {
   .vault-stage__item {
-    flex: 0 0 calc((100% - 64px) / 3);
+    flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
   }
 }

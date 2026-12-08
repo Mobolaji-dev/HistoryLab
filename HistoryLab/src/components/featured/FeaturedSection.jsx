@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FEATURED_COPY, featuredSource } from '../../data/featuredSource';
 import { trackEvent } from '../../utils/track';
 import PrimaryButton from '../ui/PrimaryButton';
@@ -10,6 +10,8 @@ const FIRST_PHRASE_ID =
   featuredSource.segments.find((segment) => segment.type === 'phrase')?.id ??
   null;
 
+let hasLoggedProdPlaceholderError = false;
+
 /**
  * Dark showcase section demonstrating HistoryLab's inline source reader and
  * plain-language context notes.
@@ -20,6 +22,17 @@ export default function FeaturedSection() {
 
   const firstTappedPhraseRef = useRef(null);
   const totalTapsRef = useRef(0);
+
+  const shouldHideInProd = featuredSource.isPlaceholder && !import.meta.env.DEV;
+
+  useEffect(() => {
+    if (shouldHideInProd && !hasLoggedProdPlaceholderError) {
+      hasLoggedProdPlaceholderError = true;
+      console.error(
+        '[HistoryLab] FeaturedSection omitted in production because featuredSource.isPlaceholder is true.'
+      );
+    }
+  }, [shouldHideInProd]);
 
   const handleSelectPhrase = useCallback((phraseId) => {
     setHasUserInteracted(true);
@@ -36,6 +49,10 @@ export default function FeaturedSection() {
       totalTaps: totalTapsRef.current,
     });
   }, []);
+
+  if (shouldHideInProd) {
+    return null;
+  }
 
   return (
     <section

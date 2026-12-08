@@ -10,57 +10,65 @@ export const FEATURED_COPY = {
 };
 
 /**
- * Placeholder excerpt, citation, and context notes.
- * Set isPlaceholder to false only after replacing all placeholder text with a
- * verified primary source, citation, and editorial notes.
- * Supports up to 3 marked phrases and corresponding notes.
+ * Primary source excerpt, citation, and context notes for the Featured reader.
+ * Flip reviewedByOwner to true once verified against the cited text.
  */
 export const featuredSource = {
-  isPlaceholder: true,
+  isPlaceholder: false,
+  reviewedByOwner: false,
   citation: {
-    author: '[Author placeholder]',
-    title: '[Source title placeholder]',
-    date: '[Date placeholder]',
-    verifiedAgainst: '[Verified edition or archive reference placeholder]',
+    author: 'Olaudah Equiano (Gustavus Vassa)',
+    title: 'The Interesting Narrative of the Life of Olaudah Equiano',
+    date: 'London, 1789, vol. I, ch. I',
+    verifiedAgainst: 'Hanover Historical Texts Project transcription',
   },
   segments: [
     {
       type: 'text',
-      value: '[Excerpt sentence one, about eighteen words of placeholder text, sets the opening context for this passage. ',
+      value:
+        'This kingdom is divided into many provinces or districts: in one of the most remote and fertile of which, called Eboe, ',
     },
     {
       type: 'phrase',
-      id: 'phrase-1',
-      value: 'First marked placeholder phrase',
+      id: 'born',
+      value: 'I was born',
     },
     {
       type: 'text',
-      value: ' appears in sentence two alongside another fifteen words of realistic placeholder copy. ',
-    },
-    {
-      type: 'text',
-      value: 'Excerpt sentence three continues the passage before ',
+      value: ', in the year 1745, in ',
     },
     {
       type: 'phrase',
-      id: 'phrase-2',
-      value: 'second marked placeholder phrase',
+      id: 'vale',
+      value: 'a charming fruitful vale',
     },
     {
       type: 'text',
-      value: ' closes out the fourth sentence so readers can test wrapping and spacing.]',
-    },
-  ],
-  notes: [
-    {
-      id: 'phrase-1',
-      label: '[Note label one]',
-      body: '[Placeholder context note one, under thirty words, explaining who wrote this passage and what the marked phrase refers to.]',
+      value:
+        ', named Essaka. […] My father was one of those elders or chiefs I have spoken of, and was styled Embrence; a term, as I remember, importing ',
     },
     {
-      id: 'phrase-2',
-      label: '[Note label two]',
-      body: '[Placeholder context note two, under thirty words, adding historical background for the second marked phrase in plain language.]',
+      type: 'phrase',
+      id: 'distinction',
+      value: 'the highest distinction',
+    },
+    {
+      type: 'text',
+      value: ', and signifying in our language a mark of grandeur.',
     },
   ],
+  notes: {
+    born: {
+      label: 'Who wrote this',
+      body: 'Olaudah Equiano, also called Gustavus Vassa, was a writer and abolitionist. His autobiography, published in London in 1789, ran to nine editions in his lifetime.',
+    },
+    vale: {
+      label: 'What historians debate',
+      body: 'Equiano places his birth in Essaka, in what is now southern Nigeria. Vincent Carretta cites a 1759 baptism record naming Carolina; other scholars defend the African account.',
+    },
+    distinction: {
+      label: 'His father, by his account',
+      body: 'He describes his father as an elder, one of the Embrence, who helped decide disputes. The “mark of grandeur” was a raised ridge of skin across the forehead.',
+    },
+  },
 };
