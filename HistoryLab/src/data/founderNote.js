@@ -1,18 +1,20 @@
 export const PROOF_COPY = {
   heading: "Why I'm building HistoryLab",
+  reviewBanner:
+    'Founder note drafted with AI help. Confirm every claim is true before launch.',
 };
 
 /**
- * Placeholder founder note data.
- * Set isPlaceholder to false only after replacing all bracketed text with
- * the real founder note, name, and role.
+ * Founder note data for the Proof section.
+ * Flip reviewedByOwner to true once every claim has been verified before launch.
  */
 export const founderNote = {
-  isPlaceholder: true,
+  isPlaceholder: false,
+  reviewedByOwner: false,
   paragraphs: [
-    '[Paragraph one: one specific reason I am building HistoryLab, 2 to 3 sentences, about 45 to 60 words. This placeholder copy holds space for the personal story behind the archive, explaining why reading primary sources in their own words matters and how everyday readers deserve direct access without academic gatekeeping.]',
-    '[Paragraph two: one concrete promise to early users, 1 to 2 sentences, about 20 to 30 words. This placeholder paragraph holds space for a clear commitment to early members joining the library.]',
+    'Most of us meet history as a summary, someone else’s version of what happened. I’m building HistoryLab so you can read the sources themselves: the letters, maps and records, in their own words, with a plain-language note on who wrote each one and why it mattered.',
+    'My promise to early users: HistoryLab is free, every item shows where it came from so you can check it yourself, and I’ll email you once, when the doors open.',
   ],
-  name: '[Your name]',
-  role: '[Your role]',
+  name: 'Mobolaji',
+  role: 'Founder',
 };
