@@ -4,8 +4,8 @@ import VaultPlate from './VaultPlate';
 import '../../styles/vault/VaultStage.css';
 
 /**
- * Stage holding the 3 to 6 archival plates and, in pointer mode, the single
- * GPU-isolated flashlight overlay driven by --x and --y coordinates.
+ * Plaster archive wall holding 3 to 6 pinned papers and, in pointer mode,
+ * the single darkness/glow overlay active only while the pointer is over it.
  */
 export default function VaultStage({
   items,
@@ -19,11 +19,16 @@ export default function VaultStage({
   const showPointerOverlay =
     mode === 'pointer' && isEnhanced && !isReducedMotion;
 
-  usePointerLight({
+  const isPointerActive = usePointerLight({
     stageRef,
     isActive: showPointerOverlay && !isRoomLit,
     onFirstInteract,
   });
+
+  const stageClasses = ['vault-stage'];
+  if (isPointerActive && !isRoomLit) {
+    stageClasses.push('vault-stage--pointer-active');
+  }
 
   const overlayClasses = ['vault-stage__overlay'];
   if (isRoomLit) {
@@ -31,12 +36,13 @@ export default function VaultStage({
   }
 
   return (
-    <div ref={stageRef} className="vault-stage">
+    <div ref={stageRef} className={stageClasses.join(' ')}>
       <ul className="vault-stage__list">
-        {items.map((item) => (
+        {items.map((item, index) => (
           <li key={item.id} className="vault-stage__item">
             <VaultPlate
               item={item}
+              index={index}
               mode={mode}
               isEnhanced={isEnhanced}
               isReducedMotion={isReducedMotion}

@@ -17,9 +17,9 @@ function checkReducedMotion() {
 }
 
 /**
- * Dark archive room ("Almost lost") showcasing 3 to 6 nearly vanished items.
- * Reveals plates via pointer flashlight on desktop, scroll/tap on touch devices,
- * or the "Light up the room" toggle button.
+ * Dark archive wall ("Almost lost") displaying 3 to 6 pinned papers.
+ * Reveals papers via pointer-only flashlight on desktop, scroll/tap on touch
+ * devices, or the "Light up the room" toggle button.
  */
 export default function VaultSection() {
   const mode = useLightMode();
@@ -29,8 +29,10 @@ export default function VaultSection() {
   const hasTrackedFirstRef = useRef(false);
 
   const shouldHideInProd = almostLost.isPlaceholder && !import.meta.env.DEV;
+  const showDevReviewBanner =
+    import.meta.env.DEV && !almostLost.reviewedByOwner;
 
-  // Progressive enhancement: only apply the dimmed starting state after mount.
+  // Progressive enhancement: apply the dimmed state only after mount.
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
       setIsEnhanced(true);
@@ -38,7 +40,7 @@ export default function VaultSection() {
     return () => window.cancelAnimationFrame(frameId);
   }, []);
 
-  // Placeholder and item-count safety checks.
+  // Placeholder, owner-review, and item-count checks.
   useEffect(() => {
     if (shouldHideInProd) {
       if (!hasLoggedProdPlaceholderError) {
@@ -50,10 +52,8 @@ export default function VaultSection() {
       return;
     }
 
-    if (almostLost.isPlaceholder && import.meta.env.DEV) {
-      console.warn(
-        '[HistoryLab] VaultSection is rendering placeholder items (isPlaceholder: true). Replace src/data/almostLost.js before shipping.'
-      );
+    if (import.meta.env.DEV && !almostLost.reviewedByOwner) {
+      console.warn(`[HistoryLab] ${VAULT_COPY.reviewBanner}`);
     }
 
     if (
@@ -94,9 +94,9 @@ export default function VaultSection() {
       data-theme="dark"
     >
       <div className="vault-section__container">
-        {almostLost.isPlaceholder && import.meta.env.DEV && (
+        {showDevReviewBanner && (
           <p className="vault-section__dev-banner" role="status">
-            {VAULT_COPY.devBanner}
+            {VAULT_COPY.reviewBanner}
           </p>
         )}
 
