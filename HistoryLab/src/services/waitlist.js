@@ -1,11 +1,9 @@
 const WAITLIST_URL = import.meta.env.VITE_WAITLIST_URL || '';
-export const WAITLIST_CONNECTED = Boolean(WAITLIST_URL);
-
-const DEV_SIMULATED_DELAY_MS = 800;
-let hasLoggedDisconnectedError = false;
+const SIMULATED_DELAY_MS = 800;
 
 /**
  * Waitlist submission service.
+ * When VITE_WAITLIST_URL is not set, simulates success after ~800ms and stores nothing.
  *
  * Future backend contract (when VITE_WAITLIST_URL is configured):
  * - Request: POST JSON `{ email }` with `Content-Type: application/json` to VITE_WAITLIST_URL.
@@ -17,25 +15,11 @@ let hasLoggedDisconnectedError = false;
  *   - Any other non-2xx status: returns `{ ok: false, message: 'Something went wrong on our side. Please try again.' }`.
  */
 export async function submitEmail(email) {
-  if (!WAITLIST_CONNECTED) {
-    if (import.meta.env.DEV) {
-      await new Promise((resolve) => {
-        window.setTimeout(resolve, DEV_SIMULATED_DELAY_MS);
-      });
-      return { ok: true };
-    }
-
-    if (!hasLoggedDisconnectedError) {
-      hasLoggedDisconnectedError = true;
-      console.error(
-        '[HistoryLab] Waitlist endpoint is not configured (VITE_WAITLIST_URL is unset).'
-      );
-    }
-
-    return {
-      ok: false,
-      message: "Signups aren't open just yet. Please check back soon.",
-    };
+  if (!WAITLIST_URL) {
+    await new Promise((resolve) => {
+      window.setTimeout(resolve, SIMULATED_DELAY_MS);
+    });
+    return { ok: true };
   }
 
   try {

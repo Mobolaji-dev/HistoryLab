@@ -14,7 +14,7 @@ The landing page renders a top navigation bar and nine sections in order:
 4. **How it works (`HowItWorksSection`)**: Three steps (`Find it`, `Read it in context`, `Keep what matters`) with illuminated-initial tiles that fill from bottom to top in gold, paired with Roman numerals and animated double-rule connectors.
 5. **Featured experience (`FeaturedSection`)**: An interactive parchment source sheet on a dark background featuring an excerpt with inline tappable phrases, a multi-line gold highlighter sweep, height-locked stacked context notes, and a primary CTA.
 6. **Proof (`ProofSection`)**: A pre-launch founder note styled as a sealed letter whose wax seal cracks, flap lifts, paragraphs fade up, and sign-off name and flourish animate once when scrolled past the viewport trigger.
-7. **Final CTA (`CtaSection`)**: A waitlist signup styled as a library borrower card (`#early-access`) with inline email validation, an off-screen honeypot, double-submit protection, a stamped confirmation state, and an honest unavailable message when no backend is configured.
+7. **Final CTA (`CtaSection`)**: A waitlist signup styled as a library borrower card (`#early-access`) with inline email validation, an off-screen honeypot, double-submit protection, and a stamped confirmation state.
 8. **FAQ (`FaqSection`)**: A seven-question ledger-style accordion (`#faq`) with rotating plus/cross icons and CSS grid-row transitions.
 9. **Footer (`Footer`)**: A dark footer with the `HistoryLab` wordmark, tagline, section links, optional contact/social column, double-rule diamond ornament, copyright year, optional legal links, and a `"Back to the top"` anchor.
 
@@ -54,8 +54,7 @@ No `.env.example` file exists in the repository. One optional Vite variable is r
 
 - `VITE_WAITLIST_URL` (used in `src/services/waitlist.js`):
   - **When set:** Waitlist submissions `POST` JSON `{ email }` to `VITE_WAITLIST_URL`. Responses `2xx` and `409` succeed; `429`, network errors, and other non-`2xx` responses return visitor-friendly error messages.
-  - **When unset in development (`import.meta.env.DEV`):** `submitEmail()` waits `800ms` and resolves `{ ok: true }` so the UI flow can be tested locally without storing emails.
-  - **When unset in production:** `submitEmail()` logs one `console.error` and returns `{ ok: false, message: "Signups aren't open just yet. Please check back soon." }`.
+  - **When unset:** `submitEmail()` waits `800ms` and resolves `{ ok: true }` in both development and production builds without storing or sending the email address anywhere.
 
 ## 5. Content you control
 

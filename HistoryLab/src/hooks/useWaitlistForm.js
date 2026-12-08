@@ -94,6 +94,7 @@ export function useWaitlistForm() {
 
       if (result.ok) {
         setSubmittedEmail(trimmedEmail);
+        setErrorMessage('');
         setStatus('success');
         trackEvent('waitlist_success');
         return;
