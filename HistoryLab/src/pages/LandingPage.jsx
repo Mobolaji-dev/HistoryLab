@@ -17,6 +17,9 @@ const FeaturedSection = lazy(() =>
 const ProofSection = lazy(() =>
   import('../components/proof/ProofSection')
 );
+const CtaSection = lazy(() =>
+  import('../components/cta/CtaSection')
+);
 
 /**
  * Main HistoryLab landing page.
@@ -60,6 +63,7 @@ export default function LandingPage() {
             <HowItWorksSection />
             <FeaturedSection />
             <ProofSection />
+            <CtaSection />
           </Suspense>
         </div>
       </main>

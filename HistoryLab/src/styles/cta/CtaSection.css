@@ -1,0 +1,26 @@
+/* Positioned above body::before grain (z-index 50) so dark text stays crisp with no grain */
+.cta-section {
+  position: relative;
+  z-index: 51;
+  scroll-margin-top: var(--space-96);
+  background-color: var(--color-dark-surface);
+  color: var(--color-dark-text);
+  padding: var(--space-64) var(--space-16);
+}
+
+.cta-section__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .cta-section {
+    padding: var(--space-64) var(--space-24);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cta-section {
+    padding: var(--space-96) var(--space-24);
+  }
+}

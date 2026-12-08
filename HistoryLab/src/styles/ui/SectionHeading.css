@@ -20,6 +20,10 @@
   letter-spacing: normal;
 }
 
+.section-heading__title:focus:not(:focus-visible) {
+  outline: none;
+}
+
 [data-theme='dark'] .section-heading__title {
   color: var(--color-dark-text);
 }

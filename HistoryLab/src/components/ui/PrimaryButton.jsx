@@ -1,17 +1,40 @@
 import '../../styles/ui/PrimaryButton.css';
 
 /**
- * Reusable stamped-gold primary action link/button matching retro_design.md Section 6.
+ * Reusable stamped-gold primary action control matching retro_design.md Section 6.
+ * Renders an anchor when href is provided, or a native button otherwise.
  */
-export default function PrimaryButton({ href, children, className = '' }) {
+export default function PrimaryButton({
+  href,
+  type = 'button',
+  disabled = false,
+  ariaBusy = false,
+  onClick,
+  children,
+  className = '',
+}) {
   const classes = ['primary-button'];
   if (className) {
     classes.push(className);
   }
 
+  if (href) {
+    return (
+      <a href={href} className={classes.join(' ')}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <a href={href} className={classes.join(' ')}>
+    <button
+      type={type}
+      className={classes.join(' ')}
+      disabled={disabled}
+      aria-busy={ariaBusy ? 'true' : undefined}
+      onClick={onClick}
+    >
       {children}
-    </a>
+    </button>
   );
 }

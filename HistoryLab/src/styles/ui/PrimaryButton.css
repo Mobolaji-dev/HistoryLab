@@ -20,11 +20,16 @@
     box-shadow 100ms ease-out;
 }
 
-.primary-button:hover {
+.primary-button:hover:not(:disabled) {
   background-color: var(--color-gold-hover);
 }
 
-.primary-button:active {
+.primary-button:active:not(:disabled) {
   transform: translate(2px, 2px);
   box-shadow: var(--shadow-stamp-pressed);
+}
+
+.primary-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
