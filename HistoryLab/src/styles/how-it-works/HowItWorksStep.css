@@ -1,0 +1,180 @@
+.how-it-works-step {
+  --step-stagger: 0ms;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Illuminated initial square with double-rule border and bottom-up gold leaf */
+.how-it-works-step__tile {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+/* Gold-leaf fill rising from bottom edge (final filled state by default) */
+.how-it-works-step__tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-gold);
+  transform-origin: bottom center;
+  transform: scaleY(1);
+}
+
+/* Inner decorative hairline matching CollectionCard double-rule treatment */
+.how-it-works-step__tile::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: 2;
+  border: 1px solid var(--color-border);
+  pointer-events: none;
+}
+
+.how-it-works-step__initial {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+/* Indent body slightly on mobile so the vertical left-axis connector stays clear of text */
+.how-it-works-step__body {
+  margin-top: var(--space-16);
+  padding-left: var(--space-24);
+}
+
+.how-it-works-step__numeral {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}
+
+.how-it-works-step__title {
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: var(--leading-heading);
+  color: var(--color-ink);
+  letter-spacing: normal;
+}
+
+.how-it-works-step__description {
+  margin-top: var(--space-12);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+  max-width: 65ch;
+}
+
+/* Mobile vertical connector running along the tile's left-edge axis to the next tile */
+.how-it-works-step__connector {
+  position: absolute;
+  left: 0;
+  top: 56px;
+  z-index: 1;
+  width: 0;
+  height: calc(100% - 56px + var(--how-it-works-row-gap, 32px));
+  border-left: 3px double var(--color-ink-muted);
+  transform-origin: top center;
+  transform: scaleY(1);
+  pointer-events: none;
+}
+
+/* Gold-leaf reveal sequence — only applies when JS is running and reduced motion is off */
+@media (prefers-reduced-motion: no-preference) {
+  .how-it-works-step--pending .how-it-works-step__tile::before {
+    transform: scaleY(0);
+  }
+
+  .how-it-works-step--pending .how-it-works-step__body {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .how-it-works-step--pending .how-it-works-step__connector {
+    transform: scaleY(0);
+  }
+
+  .how-it-works-step--revealed .how-it-works-step__tile::before {
+    transform: scaleY(1);
+    transition: transform 450ms ease-out var(--step-stagger);
+  }
+
+  .how-it-works-step--revealed .how-it-works-step__body {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 300ms ease-out calc(var(--step-stagger) + 150ms),
+      transform 300ms ease-out calc(var(--step-stagger) + 150ms);
+  }
+
+  .how-it-works-step--revealed .how-it-works-step__connector {
+    transform: scaleY(1);
+    transition: transform 300ms ease-out calc(var(--step-stagger) + 450ms);
+  }
+}
+
+@media (min-width: 768px) {
+  /* Three columns enter together on tablet/desktop, so stagger left to right */
+  .how-it-works-step {
+    --step-stagger: calc(var(--step-index, 0) * 200ms);
+  }
+
+  .how-it-works-step__tile {
+    width: 72px;
+    height: 72px;
+  }
+
+  .how-it-works-step__initial {
+    font-size: 2.5rem;
+  }
+
+  .how-it-works-step__body {
+    margin-top: var(--space-24);
+    padding-left: 0;
+  }
+
+  /* Desktop horizontal connector aligned to the vertical center of the 72px tile */
+  .how-it-works-step__connector {
+    left: 72px;
+    top: 34.5px;
+    width: calc(100% - 72px + var(--how-it-works-col-gap, 24px));
+    height: 0;
+    border-left: 0;
+    border-top: 3px double var(--color-ink-muted);
+    transform-origin: left center;
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .how-it-works-step--pending .how-it-works-step__connector {
+    transform: scaleX(0);
+  }
+
+  .how-it-works-step--revealed .how-it-works-step__connector {
+    transform: scaleX(1);
+    transition: transform 300ms ease-out calc(var(--step-stagger) + 450ms);
+  }
+}

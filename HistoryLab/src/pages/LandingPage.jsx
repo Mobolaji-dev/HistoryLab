@@ -8,6 +8,9 @@ import '../styles/pages/LandingPage.css';
 const CollectionsSection = lazy(() =>
   import('../components/collections/CollectionsSection')
 );
+const HowItWorksSection = lazy(() =>
+  import('../components/how-it-works/HowItWorksSection')
+);
 
 /**
  * Main HistoryLab landing page.
@@ -48,6 +51,7 @@ export default function LandingPage() {
           <ShelfPlank />
           <Suspense fallback={null}>
             <CollectionsSection />
+            <HowItWorksSection />
           </Suspense>
         </div>
       </main>
