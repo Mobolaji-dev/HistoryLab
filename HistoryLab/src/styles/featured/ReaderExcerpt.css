@@ -12,6 +12,11 @@
 
 .reader-excerpt__phrase {
   display: inline;
+  white-space: normal;
+  margin: 0;
+  vertical-align: baseline;
+  -webkit-appearance: none;
+  appearance: none;
   font: inherit;
   line-height: inherit;
   color: var(--color-ink);
