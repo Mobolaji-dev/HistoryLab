@@ -1,0 +1,93 @@
+.collection-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-32) var(--space-24) var(--space-48);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  /* Signature catalog-card double rule: outer ink border + 4px inset decorative hairline */
+  box-shadow:
+    inset 0 0 0 4px var(--color-surface),
+    inset 0 0 0 5px var(--color-border);
+}
+
+/* Index-card drawer tab sticking up above the top edge */
+.collection-card__tab {
+  position: absolute;
+  top: -13px;
+  left: var(--space-24);
+  z-index: 2;
+  padding: var(--space-4) var(--space-12);
+  background-color: var(--color-gold);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1.2;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  white-space: nowrap;
+}
+
+.collection-card__era {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}
+
+.collection-card__title {
+  margin-top: var(--space-8);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: var(--leading-heading);
+  color: var(--color-ink);
+  letter-spacing: normal;
+}
+
+.collection-card__description {
+  margin-top: var(--space-12);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+  max-width: 65ch;
+}
+
+/* Punched drawer-rod hole at the bottom center of the card */
+.collection-card::after {
+  content: '';
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-ink-muted);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-ink) 28%, transparent);
+  pointer-events: none;
+}
+
+/* Entrance animation: hidden state is only added by JS once running */
+@media (prefers-reduced-motion: no-preference) {
+  .collection-card--pending {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .collection-card--revealed {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 300ms ease-out var(--collection-card-delay, 0ms),
+      transform 300ms ease-out var(--collection-card-delay, 0ms);
+  }
+}

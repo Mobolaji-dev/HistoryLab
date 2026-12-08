@@ -1,0 +1,32 @@
+.section-heading {
+  margin-bottom: var(--space-48);
+}
+
+.section-heading--center {
+  text-align: center;
+}
+
+.section-heading--center .section-heading__intro {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-heading__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  color: var(--color-ink);
+  letter-spacing: normal;
+}
+
+.section-heading__intro {
+  margin-top: var(--space-12);
+  max-width: 65ch;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}

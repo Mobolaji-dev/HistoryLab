@@ -1,8 +1,13 @@
-import { Suspense } from 'react';
+import { Suspense, lazy } from 'react';
 import Nav from '../components/Nav';
 import Hero from '../components/hero/Hero';
+import ShelfPlank from '../components/ui/ShelfPlank';
 import { useLampState } from '../hooks/useLampState';
 import '../styles/pages/LandingPage.css';
+
+const CollectionsSection = lazy(() =>
+  import('../components/collections/CollectionsSection')
+);
 
 /**
  * Main HistoryLab landing page.
@@ -35,13 +40,15 @@ export default function LandingPage() {
         {/*
          * Everything below the hero stays inert while the room is dark so keyboard
          * and screen-reader users remain in the hero until the lamp is lit.
-         * Future below-the-fold sections mount here via React.lazy inside Suspense.
          */}
         <div
           className="landing-page__after-hero"
           inert={lampState.isDark ? true : undefined}
         >
-          <Suspense fallback={null} />
+          <ShelfPlank />
+          <Suspense fallback={null}>
+            <CollectionsSection />
+          </Suspense>
         </div>
       </main>
     </div>
