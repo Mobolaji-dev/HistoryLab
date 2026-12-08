@@ -1,0 +1,78 @@
+/* Positioned above body::before grain (z-index 50) so dark text stays crisp with no grain */
+.vault-section {
+  position: relative;
+  z-index: 51;
+  background-color: var(--color-dark-bg);
+  color: var(--color-dark-text);
+  padding: var(--space-64) 0;
+}
+
+.vault-section__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-16);
+}
+
+.vault-section__dev-banner {
+  margin-bottom: var(--space-24);
+  padding: var(--space-8) var(--space-12);
+  background-color: var(--color-dark-bg);
+  color: var(--color-gold);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+}
+
+.vault-section .section-heading {
+  margin-bottom: var(--space-24);
+}
+
+.vault-section__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  margin-bottom: var(--space-32);
+}
+
+.vault-section__hint {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  color: var(--color-dark-muted);
+}
+
+.vault-section__closing {
+  margin-top: var(--space-32);
+  text-align: center;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-dark-muted);
+}
+
+@media (min-width: 768px) {
+  .vault-section__container {
+    padding: 0 var(--space-24);
+  }
+
+  .vault-section__controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-24);
+  }
+}
+
+@media (min-width: 1024px) {
+  .vault-section {
+    padding: var(--space-96) 0;
+  }
+}

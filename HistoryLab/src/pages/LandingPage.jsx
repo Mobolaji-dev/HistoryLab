@@ -8,6 +8,9 @@ import '../styles/pages/LandingPage.css';
 const CollectionsSection = lazy(() =>
   import('../components/collections/CollectionsSection')
 );
+const VaultSection = lazy(() =>
+  import('../components/vault/VaultSection')
+);
 const HowItWorksSection = lazy(() =>
   import('../components/how-it-works/HowItWorksSection')
 );
@@ -60,6 +63,7 @@ export default function LandingPage() {
           <ShelfPlank />
           <Suspense fallback={null}>
             <CollectionsSection />
+            <VaultSection />
             <HowItWorksSection />
             <FeaturedSection />
             <ProofSection />

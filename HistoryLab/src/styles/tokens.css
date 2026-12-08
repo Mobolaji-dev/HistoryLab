@@ -25,8 +25,10 @@
 
   /* Hero lamp and light (hero only) */
   --color-light-warm: #F2C879;   /* lamp glow, light cone */
+  --color-light-warm-rgb: 242 200 121;
   --color-light-core: #FBE6B8;   /* brightest center of the light */
   --color-shade: #0F0A07;        /* darkness overlay base */
+  --color-shade-rgb: 15 10 7;
   --color-brass: #A47A2C;        /* lamp body, cord ring */
 
   /* Typography */
